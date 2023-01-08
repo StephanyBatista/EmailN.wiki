@@ -66,6 +66,7 @@ r.Post("/campaign", func(w http.ResponseWriter, r *http.Request) {
 ### http.handler and http.handlerFunc
 * What is http.handler and its interface
 * what is http.handlerFunc and its code
+* Why http.handler is not the default in our project
 ```go
 type myHandler struct {
 	message string
