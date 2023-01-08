@@ -75,4 +75,4 @@ func (m *myHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte(m.message))
 }
 ```
-A good example of handlers is on [lin](https://www.alexedwards.net/blog/an-introduction-to-handlers-and-servemuxes-in-go)
+A good example of handlers is on [link](https://www.alexedwards.net/blog/an-introduction-to-handlers-and-servemuxes-in-go)
