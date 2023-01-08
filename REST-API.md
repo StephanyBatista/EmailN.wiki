@@ -63,14 +63,16 @@ r.Post("/campaign", func(w http.ResponseWriter, r *http.Request) {
 * Code of 500 to 599 means that the server is crash
 
 
+### http.handler and http.handlerFunc
+* What is http.handler and its interface
+* what is http.handlerFunc and its code
+```go
+type myHandler struct {
+	message string
+}
 
-
-
-
-
-
-
-
-### http.handler
-
-https://www.alexedwards.net/blog/an-introduction-to-handlers-and-servemuxes-in-go
+func (m *myHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte(m.message))
+}
+```
+A good example of handlers is on [lin](https://www.alexedwards.net/blog/an-introduction-to-handlers-and-servemuxes-in-go)
