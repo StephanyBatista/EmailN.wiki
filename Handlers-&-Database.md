@@ -76,5 +76,35 @@ if err != nil {
 }
 ```
 
+### Midlewares
+* Show how to create a midlewares
+* Show the interface http.Handler
+* Show what happens if the midleware gets on the end of route
+```go
+func MyMidlewareCtx(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+
+		println("before")		
+		next.ServeHTTP(w, r)
+		println("after")
+	})
+}
+```
+
+* Create a log to show the requests
+```go
+func MyMidlewareCtx(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+
+		println("Method ", r.Method, "URL", r.RequestURI)
+		next.ServeHTTP(w, r)
+		println("end")
+	})
+}
+```
+* Show the middlewares that Chi has done
+``` get github.com/go-chi/chi/middleware```
+
+
 ```go
 ```
