@@ -42,3 +42,39 @@ func (c *CampaignRepository) Get() []campaign.Campaign {
 }
 
 ```
+
+### Show custom erros
+* Show what is shown when a error on database happens
+```go
+func (c *CampaignRepository) Save(campaign *campaign.Campaign) error {
+
+	c.Campaigns = append(c.Campaigns, *campaign)
+
+	return errors.New("error to connect to database")
+}
+```
+
+* Create a custom error
+```go
+type ApplicationError struct {
+	Err string
+}
+
+func (a *ApplicationError) Error() string {
+	return a.Err
+}
+```
+```go
+//On campaign_post.go
+if err != nil {
+	_, ok := err.(*domain.ApplicationError)
+	if ok {
+		http.Error(w, "internal server error", 500)
+	} else {
+		http.Error(w, err.Error(), 400)
+	}
+}
+```
+
+```go
+```
