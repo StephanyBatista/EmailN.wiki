@@ -22,3 +22,23 @@ func (h *Handler) CampaignPost(w http.ResponseWriter, r *http.Request) {
 	render.JSON(w, r, map[string]string{"id": id})
 }
 ```
+### Create memory database
+* Show the post working
+* Create a second handler to show all the campaigns sent
+```go
+type CampaignRepository struct {
+	Campaigns []campaign.Campaign
+}
+
+func (c *CampaignRepository) Save(campaign *campaign.Campaign) error {
+
+	c.Campaigns = append(c.Campaigns, *campaign)
+
+	return nil
+}
+
+func (c *CampaignRepository) Get() []campaign.Campaign {
+	return c.Campaigns
+}
+
+```
