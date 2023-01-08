@@ -105,6 +105,43 @@ func MyMidlewareCtx(next http.Handler) http.Handler {
 * Show the middlewares that Chi has done
 ``` get github.com/go-chi/chi/middleware```
 
-
+### Custom error
+* Explain how to create a wrap handlerfunc
+* Create a signature to a custom handler func ```go type HandlerFunc func(w http.ResponseWriter, r *http.Request) (any, int, error)```
 ```go
+func errorHandler(handler handler.HandlerFunc) http.HandlerFunc {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		obj, status, err := handler(w, r)
+		if err != nil {
+			_, ok := err.(*domain.ApplicationError)
+			if ok {
+				http.Error(w, "internal server error", 500)
+
+			} else {
+				http.Error(w, err.Error(), 400)
+			}
+			return
+		}
+		render.Status(r, status)
+		if obj != nil {
+			render.JSON(w, r, obj)
+		}
+
+	})
+}
+```
+```go
+func (h *Handler) CampaignPost(w http.ResponseWriter, r *http.Request) (any, int, error) {
+	println("handler")
+	var request contract.NewCampaign
+	render.DecodeJSON(r.Body, &request)
+
+	id, err := h.CampaignService.Create(request)
+
+	if err != nil {
+		return nil, 0, err
+	}
+
+	return map[string]string{"id": id}, 202, nil
+}
 ```
